@@ -1,0 +1,46 @@
+<app-my-header lab="Лаб3 " [variant]="11"></app-my-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Завдання (Варіант 11)</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Батьківський клас: <strong>Побутова річ</strong>. Нащадки: <strong>Сковорідка</strong>, <strong>Каструля</strong>. <br>
+      Необхідно завантажити дані з JSON та знайти 5 предметів з найвищою міцністю.
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card color="success"> <ion-card-header>
+      <ion-card-title>Топ-5 найміцніших предметів</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list style="background: transparent;">
+        @for (item of topItems; track $index) {
+          <ion-item color="transparent">
+            <ion-label class="ion-text-wrap">
+              <h2><strong>{{ $index + 1 }}. {{ item.name }}</strong></h2>
+              <p>{{ item.displayInfo() }}</p>
+            </ion-label>
+          </ion-item>
+        }
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <h2 class="ion-padding-start">Всі предмети з хмари:</h2>
+  
+  @for (item of items; track $index) {
+    <ion-card>
+      <ion-card-header>
+        <ion-card-subtitle>Матеріал: {{ item.material }}</ion-card-subtitle>
+        <ion-card-title>{{ item.name }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{ item.displayInfo() }}</p>
+      </ion-card-content>
+    </ion-card>
+  }
+
+</ion-content>
