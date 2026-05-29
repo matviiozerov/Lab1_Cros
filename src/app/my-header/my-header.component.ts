@@ -1,15 +1,19 @@
-import { Component } from '@angular/core';
-import { IonicModule } from '@ionic/angular'; 
+import { Component, Input, OnInit } from '@angular/core';
+import { IonHeader, IonToolbar, IonTitle, IonMenuButton, IonButtons } from '@ionic/angular/standalone';
 
 @Component({
   selector: 'app-my-header',
   templateUrl: './my-header.component.html',
   styleUrls: ['./my-header.component.scss'],
   standalone: true,
-  imports: [IonicModule] 
+  imports: [IonHeader, IonToolbar, IonTitle, IonMenuButton, IonButtons]
 })
-export class MyHeaderComponent {
-  name: string = 'Озеров Матвій Дмитрович';
-  group: string = 'КН-31';
-  variant: number = 11;
+export class MyHeaderComponent implements OnInit {
+  @Input() name: string = 'Озеров Матвій Дмитрович'; // Ваше прізвище та ім'я
+  @Input() group: string = 'КН-31'; // Додана змінна для групи
+  @Input() variant: number = 11;           // Додана змінна для варіанту
+
+  constructor() { }
+
+  ngOnInit() {}
 }

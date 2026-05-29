@@ -1,0 +1,44 @@
+<app-my-header name="ПІБ Студента" group="КН-31" [variant]="11"></app-my-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  
+  <ion-card color="light">
+    <ion-card-header>
+      <ion-card-title>Завдання (Варіант 11)</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Список читачів: Номер читацького, ПІБ читача, Адреса, Телефон. <br>
+      <b>Завдання:</b> Згрупувати читачів по вулицям. Вивести графік по кількості читачів по вулицям.
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Графік кількості читачів</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <canvas #barCanvas></canvas>
+    </ion-card-content>
+  </ion-card>
+
+  <h3 class="ion-padding-start">Список по вулицях:</h3>
+
+  <ion-card *ngFor="let group of groupedReaders">
+    <ion-card-header color="tertiary">
+      <ion-card-title>Вулиця: {{ group.street }}</ion-card-title>
+      <ion-card-subtitle>Всього читачів: {{ group.readers.length }}</ion-card-subtitle>
+    </ion-card-header>
+    
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let reader of group.readers">
+          <ion-label>
+            <h2>{{ reader.name }}</h2>
+            <p>Квиток №{{ reader.ticket }} | Тел: {{ reader.phone }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

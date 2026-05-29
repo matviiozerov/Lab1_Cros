@@ -1,3 +1,30 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  <ion-menu contentId="main-content">
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Навігація</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    
+    <ion-content>
+      <ion-list>
+        <ion-item routerLink="/tabs/tab1" routerDirection="root">
+          <ion-label>Лабораторна 1 (Завдання 1)</ion-label>
+        </ion-item>
+        <ion-item routerLink="/tabs/tab2" routerDirection="root">
+          <ion-label>Лабораторна 1 (Завдання 2)</ion-label>
+        </ion-item>
+        <ion-item routerLink="/tabs/tab3" routerDirection="root">
+          <ion-label>Лабораторна 1 (Завдання 3)</ion-label>
+        </ion-item>
+        <ion-item routerLink="/cloud" routerDirection="root">
+          <ion-label>Лабораторна 2 (Хмарні дані)</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-content>
+  </ion-menu>
+
+  <div class="ion-page" id="main-content">
+    <ion-router-outlet></ion-router-outlet>
+  </div>
 </ion-app>
