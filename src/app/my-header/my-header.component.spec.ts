@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { MyHeaderComponent } from './my-header.component';
 
 describe('MyHeaderComponent', () => {
@@ -9,8 +8,7 @@ describe('MyHeaderComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ MyHeaderComponent ],
-      imports: [IonicModule.forRoot()]
+      imports: [IonicModule.forRoot(), MyHeaderComponent] 
     }).compileComponents();
 
     fixture = TestBed.createComponent(MyHeaderComponent);
