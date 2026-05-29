@@ -1,0 +1,36 @@
+<app-my-header></app-my-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Завдання 2</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-input type="number" label="Початок проміжку (a):" [(ngModel)]="a"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input type="number" label="Кінець проміжку (b):" [(ngModel)]="b"></ion-input>
+      </ion-item>
+      
+      <ion-button expand="block" class="ion-margin-top" (click)="calculate()">Знайти числа</ion-button>
+
+      @if (calculated) {
+        <div class="ion-margin-top">
+          <h4>Знайдені числа:</h4>
+          <ul>
+            @for (num of resultNumbers; track num) {
+              <li>{{ num }}</li>
+            }
+            @empty {
+              <li>Чисел, що відповідають умові, не знайдено.</li>
+            }
+          </ul>
+          <ion-text color="primary">
+            <h3>Сума знайдених чисел: {{ sum }}</h3>
+          </ion-text>
+        </div>
+      }
+    </ion-card-content>
+  </ion-card>
+</ion-content>

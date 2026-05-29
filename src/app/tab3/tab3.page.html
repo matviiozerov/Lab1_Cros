@@ -1,0 +1,32 @@
+<app-my-header></app-my-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Завдання 3</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-input type="number" label="Розмірність матриці (N):" [(ngModel)]="n"></ion-input>
+      </ion-item>
+      
+      <ion-button expand="block" class="ion-margin-top" (click)="generateMatrix()">Згенерувати матрицю</ion-button>
+
+      @if (matrix.length > 0) {
+        <table class="matrix-table ion-margin-top">
+          <tbody>
+            @for (row of matrix; track $index) {
+              <tr>
+                @for (cell of row; track $index) {
+                  <td [ngStyle]="{'background-color': isHighlighted(cell) ? '#2dd36f' : 'transparent'}">
+                    {{ cell }}
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </ion-card-content>
+  </ion-card>
+</ion-content>

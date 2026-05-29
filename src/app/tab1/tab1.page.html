@@ -1,0 +1,28 @@
+<app-my-header></app-my-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Завдання 1</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-input type="number" label="Число 1:" [(ngModel)]="num1"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input type="number" label="Число 2:" [(ngModel)]="num2"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input type="number" label="Число 3:" [(ngModel)]="num3"></ion-input>
+      </ion-item>
+      
+      <ion-button expand="block" class="ion-margin-top" (click)="calculate()">Обчислити</ion-button>
+
+      @if (result !== null) {
+        <ion-text color="success">
+          <h3>Результат: {{ result }}</h3>
+        </ion-text>
+      }
+    </ion-card-content>
+  </ion-card>
+</ion-content>
