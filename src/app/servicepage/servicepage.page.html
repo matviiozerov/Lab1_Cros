@@ -1,0 +1,59 @@
+<app-my-header name="Лабораторна робота №5"></app-my-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Обчислення (Сервіси)</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="stacked">Початок (x Start)</ion-label>
+        <ion-input #xStart type="number" value="0.1"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Кінець (x End)</ion-label>
+        <ion-input #xEnd type="number" value="3.14"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Крок (h)</ion-label>
+        <ion-input #h type="number" value="0.1"></ion-input>
+      </ion-item>
+      
+      <ion-button expand="block" (click)="calculate(xStart.value, xEnd.value, h.value)" style="margin-top: 15px;">
+        Розрахувати
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Графіки результатів</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <canvas #lineCanvas></canvas>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <h4 style="text-align: center; color: red;">Табулювання</h4>
+        <ion-list>
+          <ion-item *ngFor="let res of tabResult"><ion-label>{{ res }}</ion-label></ion-item>
+        </ion-list>
+      </ion-col>
+      <ion-col>
+        <h4 style="text-align: center; color: blue;">Ряд</h4>
+        <ion-list>
+          <ion-item *ngFor="let res of seriesResult"><ion-label>{{ res }}</ion-label></ion-item>
+        </ion-list>
+      </ion-col>
+      <ion-col>
+        <h4 style="text-align: center; color: green;">Рекурсія</h4>
+        <ion-list>
+          <ion-item *ngFor="let res of recursionResult"><ion-label>{{ res }}</ion-label></ion-item>
+        </ion-list>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
